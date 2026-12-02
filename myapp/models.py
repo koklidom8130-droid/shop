@@ -35,3 +35,20 @@ class ProductImage(models.Model):
 
     product = models.ForeignKey(Product, related_name='images', on_delete=models.CASCADE)
     image = models.ImageField(upload_to='products/')
+
+class Review(models.Model):
+    """Класс моделей отзывов"""
+
+    author = models.CharField('Автор', max_length=100)
+    text = models.TextField('Текст отзыва')
+    rating = models.PositiveSmallIntegerField('Оценка', default=5)
+    created_at = models.DateTimeField('Дата создания', auto_now_add=True)
+    is_approved = models.BooleanField('Одобрен', default=False)
+
+    def __str__(self):
+        return f"Отзыв от {self.author}"
+
+    class Meta:
+        verbose_name = 'Отзыв'
+        verbose_name_plural = 'Отзывы'
+        ordering = ['-created_at']
